@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "We strongly recommend citing Waveform Viewer and reporting the version used in your research."
+license: GPL-2.0-or-later
+title: "Waveform Viewer"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: "Bai"
+    given-names: "Xiaofan"
+    affiliation: "Washington University in St. Louis"
+  - family-names: "Marquez"
+    given-names: "Erica"
+    affiliation: "Washington University in St. Louis"
+  - family-names: "Huebsch"
+    given-names: "Nathaniel"
+    affiliation: "Washington University in St. Louis"
+  - family-names: "Khokhlova"
+    given-names: "Anastasia"
+    affiliation: "Washington University in St. Louis"
+  - family-names: "Silva"
+    given-names: "Jonathan"
+    affiliation: "Washington University in St. Louis"
+abstract: "Interactive analysis, review and comparison of optical cardiac action potentials and calcium fluorescence transients."
+keywords:
+  - cardiac electrophysiology
+  - calcium transients
+  - fluorescence
+  - MATLAB
+  - waveform analysis

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waveform Viewer</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#122943;--slate:#536982;--pad:clamp(24px,5vw,60px);--edge:#d8e2ee}
+body {margin:0;background:#f5f8fc;color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+.shell {display:flex;flex-direction:column;min-height:100vh}
+header {isolation:isolate;position:relative;overflow:hidden;color:white;
+ background:radial-gradient(ellipse at 90% 85%,#174879 0%,transparent 55%),linear-gradient(112deg,#0b1d36,#102e56 70%,#102c50);
+ padding:clamp(21px,4vh,46px) var(--pad) clamp(32px,6.1vh,56px)}
+.art {z-index:-1;position:absolute;right:0;top:0;width:54%;height:100%}
+.top,nav,.project,.foot {display:flex;align-items:center}
+.brand {display:block;width:clamp(132px,16.7vw,176px);height:auto}
+.top,.foot {justify-content:space-between;gap:16px}
+.version {font-size:12px;color:#e0eeff;font-weight:500;letter-spacing:.025em}
+h1 {font-size:clamp(35px,5.1vw,60px);line-height:1.14;margin:clamp(16px,3.2vh,34px) 0 8px;font-weight:600;letter-spacing:-.039em}
+header p {margin:0;color:#c6d8ed;font-size:clamp(16px,1.94vw,22px);letter-spacing:.005em}
+main {width:100%;padding:clamp(18px,3.1vh,44px) var(--pad);flex:1;display:flex;flex-direction:column;justify-content:center}
+h2 {font-size:19px;letter-spacing:-.024em;margin:0 0 15px;font-weight:650}
+.choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+button {font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;padding:0;background:none}
+button:focus-visible {outline:3px solid #3279dc;outline-offset:3px}
+.card,.project {border:1px solid var(--edge);background:white;border-radius:14px;box-shadow:0 3px 7px #10315905,0 1px 2px #10315904;
+ transition:border-color .16s,box-shadow .16s,transform .16s}
+.card {padding:22px 24px 24px;--accent:#1466c5;--tint:#eaf3ff}
+.ca {--accent:#007e82;--tint:#dff6f4}
+.card:hover,.project:hover {border-color:var(--accent);box-shadow:0 6px 18px #16386212;transform:translateY(-2px)}
+.card:active,.project:active {transform:none;box-shadow:none}
+.row {display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.icon {display:grid;place-items:center;width:62px;height:40px;border-radius:10px;background:var(--tint);color:var(--accent)}
+.arrow {color:var(--accent);width:22px;height:22px;transition:transform .16s}
+button:hover .arrow {transform:translateX(3px)}
+strong {display:block;font-size:clamp(18px,2.23vw,25px);font-weight:650;letter-spacing:-.025em}
+.desc {display:block;font-size:14px;line-height:1.45;margin-top:4px;color:var(--slate)}
+.project {--accent:#245798;gap:16px;padding:16px 24px;margin-top:16px}
+.project strong {font-size:16px;letter-spacing:-.01em}
+.project .desc {margin:0 0 0 auto}
+footer {padding:22px var(--pad) 23px;border-top:1px solid var(--edge);background:white;color:var(--slate);
+ font-size:13px;line-height:1.6}
+.credit {text-wrap:balance;color:var(--ink);margin-bottom:3px;font-size:clamp(13px,1.45vw,14px);line-height:1.35}
+.credit b {font-weight:650}
+.side {flex-shrink:0;text-align:right}
+nav {justify-content:flex-end;gap:18px;margin-bottom:7px}
+nav button {color:#205ea5;font-size:14px;font-weight:600}
+nav button:hover {text-decoration:underline;text-underline-offset:4px}
+.fine {font-size:12px}
+@media(max-height:642px) {
+ header {padding-block:18px 24px} h1 {margin:12px 0 4px;font-size:38px}
+ main {padding-block:18px} h2 {margin-bottom:10px}
+ .card {padding:14px 20px 16px} .row {margin-bottom:7px}
+ .project {margin-top:12px;padding-block:12px} footer {padding-block:13px}
+}
+@media(max-width:882px) {
+ :root {--pad:26px} .choices {gap:12px} .card {padding-inline:17px}
+ .desc {font-size:13px} .foot {display:block} .side {display:flex;align-items:center;justify-content:space-between;margin-top:10px} nav {margin:0}
+}
+@media(max-width:660px) {
+ .choices {grid-template-columns:1fr} .art {opacity:.4}
+ .project .desc {display:none} .project .arrow {margin-left:auto}
+ .side {display:block;text-align:left} nav {justify-content:flex-start;margin-bottom:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){* {transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<svg class="art" viewBox="0 0 510 226" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+  <pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24">
+   <path d="M24 0H0V24" stroke="#a1cbff" stroke-opacity=".18" stroke-width=".8" fill="none"/>
+  </pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".27" stop-color="white"/></linearGradient>
+  <mask id="soft"><rect width="510" height="226" fill="url(#fade)"/></mask>
+  <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#52f7e3" stop-opacity=".29"/><stop offset=".54" stop-color="#28dbe1" stop-opacity=".14"/><stop offset="1" stop-color="#24ced9" stop-opacity="0"/></linearGradient>
+  <linearGradient id="caFill" x2="0" y2="1"><stop stop-color="#ac99ff" stop-opacity=".18"/><stop offset="1" stop-color="#7d97ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="line"><stop stop-color="#71afff"/><stop offset=".29" stop-color="#8ffff2"/><stop offset=".63" stop-color="#48ece3"/><stop offset="1" stop-color="#2ebcd5"/></linearGradient>
+  <linearGradient id="violet"><stop stop-color="#899dfd"/><stop offset=".4" stop-color="#d0c6ff"/><stop offset="1" stop-color="#95acff"/></linearGradient>
+  <linearGradient id="echo"><stop offset=".18" stop-color="#5ceee8" stop-opacity="0"/><stop offset=".25" stop-color="#80fff2"/><stop offset=".43" stop-color="#7abcdc" stop-opacity=".25"/><stop offset=".60" stop-color="#64f5f4"/><stop offset=".76" stop-color="#5de5fc" stop-opacity="0"/></linearGradient>
+  <!-- Schematic ventricular AP and delayed calcium transient, independently scaled. -->
+  <path id="ap" d="M0 178 H106 C119 178 123 166 126 138 C131 92 128 33 142 33 C153 33 154 66 171 66 C181 66 187 61 201 61 C225 61 249 68 266 83 C289 103 291 144 320 164 C339 177 357 178 392 178 H510"/>
+  <path id="ca" d="M0 178 H126 C158 178 161 98 205 98 C251 98 278 130 330 152 C382 174 433 178 510 178"/>
+ </defs>
+ <g mask="url(#soft)">
+  <rect width="510" height="226" fill="url(#grid)"/>
+  <g fill="none" stroke="#acd5ff" opacity=".35" stroke-dasharray="2 5">
+   <path d="M142 33V178M205 98V178M0 178H510"/>
+  </g>
+  <use href="#ap" style="fill:url(#fill);stroke:none"/>
+  <use href="#ca" style="fill:url(#caFill);stroke:none"/>
+  <!-- Keep the faint echoes anchored to the same resting level. -->
+  <g fill="none" stroke="url(#echo)" stroke-width="1.1">
+   <use href="#ap" transform="translate(9 10.68) scale(1 .94)" opacity=".32"/>
+   <use href="#ap" transform="translate(18 21.36) scale(1 .88)" opacity=".26"/>
+   <use href="#ap" transform="translate(27 32.04) scale(1 .82)" opacity=".21"/>
+   <use href="#ap" transform="translate(36 42.72) scale(1 .76)" opacity=".16"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+   <use href="#ca" stroke="#97a6ff" stroke-width="8" opacity=".10"/>
+   <use href="#ca" stroke="url(#violet)" stroke-width="2.6"/>
+   <use href="#ap" stroke="#63fffc" stroke-width="12" opacity=".04"/>
+   <use href="#ap" stroke="#63fffc" stroke-width="6" opacity=".10"/>
+   <use href="#ap" style="fill:none" stroke="url(#line)" stroke-width="2.7"/>
+  </g>
+  <g fill="#103058" stroke-width="2.4">
+   <circle cx="142" cy="33" r="4" stroke="#8ffff2"/>
+   <circle cx="205" cy="98" r="4" stroke="#d0c6ff"/>
+  </g>
+ </g>
+</svg>
+<div class="top">
+ <img class="brand" src="data:image/png;base64,{{logo}}" alt="Silva Lab" width="540" height="135">
+ <span class="version">Version {{version}}</span>
+</div>
+<h1>Waveform Viewer</h1>
+<p>Cardiac Optical Waveform Analysis</p>
+</header>
+<main>
+<h2>Choose an analysis</h2>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</svg>
+<div class="choices">
+ <button class="card" data-action="ap">
+  <span class="row"><span class="icon"><svg width="44" height="28" viewBox="0 0 44 28" aria-hidden="true"><path d="M2 24H8C10 24 9 4 10.5 4C12 4 12 9 14 9C16 9 16 7 20 7C26 7 29 10 31 16S35 24 39 24H42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+  <strong>Action potentials (AP)</strong>
+  <span class="desc">Measure AP duration and compare aligned cycles.</span>
+ </button>
+ <button class="card ca" data-action="calcium">
+  <span class="row"><span class="icon"><svg width="44" height="28" viewBox="0 0 44 28" aria-hidden="true"><path d="M2 24H6C12 24 11 4 17 4S20 23 42 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/></svg></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+  <strong>Calcium transients (Ca)</strong>
+  <span class="desc">Review onset and measure calcium decay.</span>
+ </button>
+</div>
+<button class="project" data-action="open">
+ <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#306299" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6q0-2 2-2h5l2.5 3H19q2 0 2 2v1M2 18l2.5-7H23l-2.5 7q-.5 2-2.5 2H4q-2 0-2-2Z"/></svg>
+ <strong>Open Existing Project</strong><span class="desc">Resume a saved AP or Ca session (.mat)</span>
+ <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</button>
+</main>
+<footer class="foot">
+<div>
+ <div class="credit">Developed by <b>{{developer}}</b></div>
+ <div>Silva Lab &middot; Department of Biomedical Engineering</div>
+ <div>Washington University in St. Louis</div>
+</div>
+<div class="side">
+ <nav aria-label="Resources">
+  <button data-action="User Guide">User Guide</button>
+  <button data-action="How to Cite">How to Cite</button>
+  <button data-action="About">About</button>
+  <button data-action="License">License</button>
+ </nav>
+ <div class="fine">{{year}} &nbsp;&middot;&nbsp; For research use only</div>
+</div>
+</footer>
+</div>
+<script>
+// Expand the illustration inside this document for embedded SVG renderers.
+document.querySelectorAll('.art use').forEach(function(node) {
+    const shape = document.querySelector(node.getAttribute('href')).cloneNode(false);
+    shape.removeAttribute('id');
+    for (const attr of node.attributes) {
+        if (attr.name !== 'href') shape.setAttribute(attr.name, attr.value);
+    }
+    node.replaceWith(shape);
+});
+// Keep each full name together when the credits wrap.
+const credit = document.querySelector('.credit b');
+credit.textContent = credit.textContent.replace(/(\b[A-Z][a-z]+) ([A-Z][a-z]+\b)/g, '$1\u00a0$2');
+function setup(component) {
+    let sequence = 0;
+    function send(action) { component.Data = {action:action, sequence:++sequence}; }
+    document.querySelectorAll("button[data-action]").forEach(function(button) {
+        button.addEventListener("click", function() { send(button.dataset.action); });
+    });
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") send("cancel");
+    });
+    send("ready");
+}
+</script>
+</body>
+</html>

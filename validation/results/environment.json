@@ -1,0 +1,26 @@
+{
+  "name": "Waveform Viewer",
+  "version": "1.0.0",
+  "developer": "Xiaofan Bai, Erica Marquez, Nathaniel Huebsch, Anastasia Khokhlova, and Jonathan Silva",
+  "lab": "Silva Lab",
+  "department": "Department of Biomedical Engineering",
+  "institution": "Washington University in St. Louis",
+  "year": "2026",
+  "intendedUse": "For research use only",
+  "title": "Waveform Viewer | Version 1.0.0",
+  "matlab": "25.2.0.3055257 (R2025b) Update 2",
+  "platform": "win64",
+  "signal": {
+    "Name": "Signal Processing Toolbox",
+    "Version": "25.2",
+    "Release": "(R2025b)",
+    "Date": "28-Jul-2025"
+  },
+  "image": {
+    "Name": "Image Processing Toolbox",
+    "Version": "25.2",
+    "Release": "(R2025b)",
+    "Date": "28-Jul-2025"
+  },
+  "deployed": false
+}

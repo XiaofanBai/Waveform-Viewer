@@ -1,0 +1,44 @@
+# Private recordings, workbooks, sessions and recovery data
+*.[nN][dD]2
+*.mat
+*.xlsx
+*.xls
+*.xlsm
+*.fig
+*.tif
+*.tiff
+*.csv
+!examples/synthetic.csv
+!validation/results/*.csv
+!validation/CK1_summary.csv
+Batch_*/
+*_Visualization_Results/
+Individual_ND2_Results*/
+Recovery/
+Analysis_Report.*
+Processing_Log.*
+*.log
+.env
+.env.*
+
+# Dependencies and local builds
+bfmatlab/
+*.jar
+*.zip
+*.mltbx
+/build/
+/dist/
+/releases/
+
+# Editor and OS files
+*.asv
+*.m~
+*.autosave
+*.mex*
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

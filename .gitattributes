@@ -1,0 +1,4 @@
+# Keep checkout bytes consistent with the release SHA-256 manifest.
+* -text
+*.png binary
+*.pdf binary

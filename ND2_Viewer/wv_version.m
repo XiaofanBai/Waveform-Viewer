@@ -1,0 +1,9 @@
+function info=wv_version()
+%WV_VERSION Application identity, independent of measurement and archive versions.
+info=struct('name','Waveform Viewer','version','1.0.0','developer','Xiaofan Bai, Erica Marquez, Nathaniel Huebsch, Anastasia Khokhlova, and Jonathan Silva', ...
+    'lab','Silva Lab','department','Department of Biomedical Engineering', ...
+    'institution','Washington University in St. Louis','year','2026', ...
+    'intendedUse','For research use only');
+info.title=[info.name ' | Version ' info.version];
+info.license='GPL-2.0-or-later';
+end
